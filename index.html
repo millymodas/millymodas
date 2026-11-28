@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mily Modas - Especial de Natal</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        html { min-height: 100%; }
+
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            margin: 0; 
+            min-height: 100vh;
+            color: #333;
+            background-color: #fff5f8;
+            background-image: url('TEMA E FUNDO/fundo.png.avif');
+            background-size: 100% 100%;
+            background-position: top center;
+            background-repeat: no-repeat;
+        }
+        
+        header { 
+            max-width: 900px;
+            margin: 15px auto 0 auto;
+            border-radius: 16px;
+            background-color: #ffd1dc;
+            background-image: url('TEMA E FUNDO/tema.png.avif');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 60px 20px; 
+            text-align: center; 
+            border: 3px solid #d4af37;
+            box-shadow: 0 6px 20px rgba(136, 14, 79, 0.25);
+        }
+
+            header h1 { 
+            font-family: 'Playfair Display', serif; 
+            font-weight: 800;
+            font-size: 76px; 
+            margin: 0; 
+            letter-spacing: 2px;
+            color: #ffd700;
+            text-shadow: 0px 2px 0px #b88c1e, 0px 4px 0px #85600b, 0px 6px 15px rgba(0, 0, 0, 0.85);
+        }
+
+
+           header p { 
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: #ffffff; 
+            background-color: rgba(233, 30, 99, 0.92);
+            display: inline-block;
+            padding: 5px 16px;
+            border-radius: 20px;
+            margin-top: 12px; 
+            font-size: 16px; 
+            border: 1px solid #ffd700;
+        }
+
+
+                .vitrine { 
+            display: flex; 
+            flex-wrap: wrap; 
+            justify-content: center; 
+            gap: 16px; 
+            padding: 25px 15px; 
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+        
+        .produto { 
+            background: rgba(255, 255, 255, 0.96); 
+            border-radius: 12px; 
+            padding: 10px; 
+            width: 215px; 
+            box-shadow: 0 5px 15px rgba(136, 14, 79, 0.18); 
+            text-align: center; 
+            border: 2px solid #e6c200;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Altura intermediária (180px) */
+        .carrossel {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #f5f5f5;
+        }
+
+        .carrossel img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: none;
+        }
+
+        .carrossel img.ativa { display: block; }
+
+        .seta {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            background: rgba(136, 14, 79, 0.85);
+            color: #ffd700;
+            border: 1px solid #ffd700;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+        .seta:hover { background: #880e4f; }
+        .seta.esq { left: 6px; }
+        .seta.dir { right: 6px; }
+
+        .produto h3 { color: #880e4f; margin: 8px 0 4px; font-size: 15px; }
+        .produto p { font-size: 12px; color: #555; line-height: 1.3; margin: 0 0 6px; }
+        .preco { font-size: 18px; font-weight: 600; color: #b8860b; margin: 6px 0; }
+        
+        .btn-whatsapp { 
+            background: #25d366; 
+            color: white; 
+            border: none; 
+            padding: 8px; 
+            width: 100%; 
+            border-radius: 8px; 
+            font-size: 13px; 
+            cursor: pointer; 
+            font-weight: 600; 
+        }
+        .btn-whatsapp:hover { background: #1ebe5d; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Milly Modas</h1>
+        <p>Estilo e elegância — Peça direto pelo WhatsApp</p>
+    </header>
+
+    <div class="vitrine">
+        
+        <!-- PRODUTO 1 -->
+        <div class="produto">
+            <div>
+                <div class="carrossel">
+                    <img src="CONJUNTO 1/f2.png.jpeg" class="ativa" alt="Corset Vermelho">
+                    <img src="CONJUNTO 1/f1.png.jpeg" alt="Corset Amarelo Frente">
+                    <img src="CONJUNTO 1/f3.png.jpeg" alt="Corset Amarelo Costas">
+                    <button type="button" class="seta esq" onclick="mudarFoto(this, -1)">❮</button>
+                    <button type="button" class="seta dir" onclick="mudarFoto(this, 1)">❯</button>
+                </div>
+                <h3>Corset de Renda</h3>
+                <p>Corset estruturado em renda com amarração nas costas. <strong>Tamanho Único.</strong> Cores: Vermelho e Amarelo.<br><em>(Minissaia não inclusa)</em></p>
+            </div>
+            <div>
+                <div class="preco">R$ 109,90</div>
+                <button type="button" class="btn-whatsapp" onclick="comprar('Corset de Renda (Tamanho Único)', '79,90')">Comprar no WhatsApp</button>
+            </div>
+        </div>
+
+        <!-- PRODUTO 2 -->
+        <div class="produto">
+            <div>
+                <div class="carrossel">
+                    <img src="CONJUNTO 2/F2.jpeg" class="ativa" alt="Vestido Tricô Capa">
+                    <img src="CONJUNTO 2/F1.jpeg" alt="Vestido Tricô Frente">
+                    <img src="CONJUNTO 2/F3.jpeg" alt="Vestido Tricô Costas">
+                    <button type="button" class="seta esq" onclick="mudarFoto(this, -1)">❮</button>
+                    <button type="button" class="seta dir" onclick="mudarFoto(this, 1)">❯</button>
+                </div>
+                <h3>Vestido Tricô Canelado</h3>
+                <p>Vestido curto modelador em tricô canelado com amarração lateral. <strong>Tamanho Único.</strong><br>Cores: Preto, Bege/Areia, Verde e Rosa.</p>
+            </div>
+            <div>
+                <div class="preco">R$ 69,90</div>
+                <button type="button" class="btn-whatsapp" onclick="comprar('Vestido Tricô Canelado (Tamanho Único)', '99,90')">Comprar no WhatsApp</button>
+            </div>
+        </div>
+
+        <!-- PRODUTO 3 -->
+        <div class="produto">
+            <div>
+                <div class="carrossel">
+                    <img src="CONJUNTO 3/F1.jpeg" class="ativa" alt="Conjunto Tricô Capa">
+                    <img src="CONJUNTO 3/F2.jpeg" alt="Conjunto Tricô Lado">
+                    <img src="CONJUNTO 3/F3.jpeg" alt="Conjunto Tricô Costas">
+                    <button type="button" class="seta esq" onclick="mudarFoto(this, -1)">❮</button>
+                    <button type="button" class="seta dir" onclick="mudarFoto(this, 1)">❯</button>
+                </div>
+                <h3>Conjunto Tricô Modal</h3>
+                <p>Cropped de um ombro só e saia longa ajustada em tricô modal. <strong>Tamanho Único.</strong><br>Cores: Bege/Areia, Rosa, Preto, Roxo e Amarelo.</p>
+            </div>
+            <div>
+                <div class="preco">R$ 85,90</div>
+                <button type="button" class="btn-whatsapp" onclick="comprar('Conjunto Tricô Modal (Tamanho Único)', '119,90')">Comprar no WhatsApp</button>
+            </div>
+        </div>
+
+                <!-- PRODUTO 4 -->
+        <div class="produto">
+            <div>
+                <div class="carrossel">
+                    <img src="CONJUNTO 4/F1.jpeg" class="ativa" alt="Vestido Costa Nua Capa">
+                    <img src="CONJUNTO 4/F2.jpeg" alt="Vestido Costa Nua Frente">
+                    <img src="CONJUNTO 4/F3.jpeg" alt="Vestido Costa Nua Costas">
+                    <button type="button" class="seta esq" onclick="mudarFoto(this, -1)">❮</button>
+                    <button type="button" class="seta dir" onclick="mudarFoto(this, 1)">❯</button>
+                </div>
+                <h3>Vestido Modal Costa Nua</h3>
+                <p>Vestido curto frente única em tricô modal com costas abertas. <strong>Tamanho Único.</strong><br>Cores: Rosa Pink, Rosa Bebê, Preto, Verde, Laranja e Azul Claro.</p>
+            </div>
+            <div>
+                <div class="preco">R$ 74,90</div>
+                <button type="button" class="btn-whatsapp" onclick="comprar('Vestido Modal Costa Nua (Tamanho Único)', '99,90')">Comprar no WhatsApp</button>
+            </div>
+        </div>
+
+                <!-- PRODUTO 5 -->
+        <div class="produto">
+            <div>
+                <div class="carrossel">
+                    <img src="CONJUNTO 5/F1.jpeg" class="ativa" alt="Corset Vermelho Capa">
+                    <img src="CONJUNTO 5/F2.jpeg" alt="Corset Branco Frente">
+                    <img src="CONJUNTO 5/F3.jpeg" alt="Corset Branco Costas">
+                    <button type="button" class="seta esq" onclick="mudarFoto(this, -1)">❮</button>
+                    <button type="button" class="seta dir" onclick="mudarFoto(this, 1)">❯</button>
+                </div>
+                <h3>Corset Amarração</h3>
+                <p>Corset estruturado com ilhós e amarração frontal. <strong>Tamanho Único.</strong> Cores: Vermelho e Branco.<br><em>(Saia não inclusa)</em></p>
+            </div>
+            <div>
+                <div class="preco">R$ 119,90</div>
+                <button type="button" class="btn-whatsapp" onclick="comprar('Corset Amarração (Tamanho Único)', '79,90')">Comprar no WhatsApp</button>
+            </div>
+        </div>
+
+                <!-- PRODUTO 6 -->
+        <div class="produto">
+            <div>
+                <div class="carrossel">
+                    <img src="CONJUNTO 6/F1.jpeg" class="ativa" alt="Conjunto Corset Degagê e Saia - Capa">
+                    <img src="CONJUNTO 6/F2.jpeg" alt="Conjunto Corset Degagê e Saia - Foto 2">
+                    <button type="button" class="seta esq" onclick="mudarFoto(this, -1)">❮</button>
+                    <button type="button" class="seta dir" onclick="mudarFoto(this, 1)">❯</button>
+                </div>
+                <h3>Conjunto Corset & Saia</h3>
+                <p>Corset frente única com decote degagê e minissaia drapeada com faixa. <strong>Tamanho Único.</strong><br>Cores: Preto, Off, Vermelho, Rosa, Azul e Amarelo.</p>
+            </div>
+            <div>
+                <div class="preco">R$ 99,90</div>
+                <button type="button" class="btn-whatsapp" onclick="comprar('Conjunto Corset & Saia (Tamanho Único)', '119,90')">Comprar no WhatsApp</button>
+            </div>
+        </div>
+
+                <!-- PRODUTO 7 -->
+        <div class="produto">
+            <div>
+                <div class="carrossel">
+                    <img src="CONJUNTO 7/F1.jpeg" class="ativa" alt="Vestido Frente Única Balonê - Capa">
+                    <img src="CONJUNTO 7/F2.jpeg" alt="Vestido Frente Única Balonê - Costas">
+                    <button type="button" class="seta esq" onclick="mudarFoto(this, -1)">❮</button>
+                    <button type="button" class="seta dir" onclick="mudarFoto(this, 1)">❯</button>
+                </div>
+                <h3>Vestido Frente Única Balonê</h3>
+                <p>Vestido curto frente única com busto soltinho balonê e saia drapeada justa. <strong>Tamanho Único.</strong><br>Cores: Preto, Off, Vermelho e Rosa.</p>
+            </div>
+            <div>
+                <div class="preco">R$ 99,90</div>
+                <button type="button" class="btn-whatsapp" onclick="comprar('Vestido Frente Única Balonê (Tamanho Único)', '109,90')">Comprar no WhatsApp</button>
+            </div>
+        </div>
+
+                <!-- PRODUTO 8 -->
+        <div class="produto">
+            <div>
+                <div class="carrossel">
+                    <img src="CONJUNTO 8/F1.jpeg" class="ativa" alt="Conjunto Cropped Frente Única e Saia Longa - Capa">
+                    <img src="CONJUNTO 8/F2.jpeg" alt="Conjunto Cropped Frente Única e Saia Longa - Costas">
+                    <button type="button" class="seta esq" onclick="mudarFoto(this, -1)">❮</button>
+                    <button type="button" class="seta dir" onclick="mudarFoto(this, 1)">❯</button>
+                </div>
+                <h3>Conjunto Cropped & Saia Longa</h3>
+                <p>Conjunto com cropped frente única e costas torcidas, acompanhado de saia longa ajustada. <strong>Tamanho Único.</strong><br>Cores: Preto, Off, Vermelho e Rosa Bebê.</p>
+            </div>
+            <div>
+                <div class="preco">R$ 109,90</div>
+                <button type="button" class="btn-whatsapp" onclick="comprar('Conjunto Cropped & Saia Longa (Tamanho Único)', '119,90')">Comprar no WhatsApp</button>
+            </div>
+        </div>
+
+                <!-- PRODUTO 9 -->
+        <div class="produto">
+            <div>
+                <div class="carrossel">
+                    <img src="CONJUNTO 9/F1.jpeg" class="ativa" alt="Vestido Alcinha Drapeado Off - Capa">
+                    <img src="CONJUNTO 9/F2.jpeg" alt="Vestido Alcinha Drapeado Vermelho">
+                    <img src="CONJUNTO 9/F3.jpeg" alt="Vestido Alcinha Drapeado Amarelo Costas">
+                    <button type="button" class="seta esq" onclick="mudarFoto(this, -1)">❮</button>
+                    <button type="button" class="seta dir" onclick="mudarFoto(this, 1)">❯</button>
+                </div>
+                <h3>Vestido Alcinha Drapeado</h3>
+                <p>Vestido curto decotado com faixa frontal drapeada e tiras nas costas. <strong>Tamanho Único.</strong><br>Cores: Preto, Off, Vermelho, Amarelo e Rosa.</p>
+            </div>
+            <div>
+                <div class="preco">R$ 89,90</div>
+                <button type="button" class="btn-whatsapp" onclick="comprar('Vestido Alcinha Drapeado (Tamanho Único)', '109,90')">Comprar no WhatsApp</button>
+            </div>
+        </div>
+
+                <!-- PRODUTO 10 -->
+        <div class="produto">
+            <div>
+                <div class="carrossel">
+                    <img src="CONJUNTO 10/F1.jpeg" class="ativa" alt="Conjunto Batinha Paetê e Saia - Capa">
+                    <img src="CONJUNTO 10/F2.jpeg" alt="Conjunto Batinha Paetê e Saia - Costas">
+                    <button type="button" class="seta esq" onclick="mudarFoto(this, -1)">❮</button>
+                    <button type="button" class="seta dir" onclick="mudarFoto(this, 1)">❯</button>
+                </div>
+                <h3>Conjunto Paetê & Saia</h3>
+                <p>Batinha de alcinha em paetê com minissaia drapeada e faixa lateral. <strong>Tamanhos: P, M e G.</strong><br>Cor: Rosa Bebê.</p>
+            </div>
+            <div>
+                <div class="preco">R$ 109,90</div>
+                <button type="button" class="btn-whatsapp" onclick="comprar('Conjunto Paetê & Saia (P, M, G)', '129,90')">Comprar no WhatsApp</button>
+            </div>
+        </div>
+
+                <!-- PRODUTO 11 -->
+        <div class="produto">
+            <div>
+                <div class="carrossel">
+                    <img src="CONJUNTO 11/F1.jpeg" class="ativa" alt="Vestido Longo Argola Vermelho - Capa">
+                    <img src="CONJUNTO 11/F2.jpeg" alt="Vestido Longo Argola Branco">
+                    <img src="CONJUNTO 11/F3.jpeg" alt="Vestido Longo Argola Costas">
+                    <button type="button" class="seta esq" onclick="mudarFoto(this, -1)">❮</button>
+                    <button type="button" class="seta dir" onclick="mudarFoto(this, 1)">❯</button>
+                </div>
+                <h3>Vestido Longo Argola</h3>
+                <p>Vestido longo ajustado com argola no busto, recorte frontal e amarração nas costas. <strong>Tamanho Único.</strong><br>Cores: Vermelho e Branco.</p>
+            </div>
+            <div>
+                <div class="preco">R$ 109,90</div>
+                <button type="button" class="btn-whatsapp" onclick="comprar('Vestido Longo Argola (Tamanho Único)', '129,90')">Comprar no WhatsApp</button>
+            </div>
+        </div>
+
+                <!-- PRODUTO 12 -->
+        <div class="produto">
+            <div>
+                <div class="carrossel">
+                    <img src="CONJUNTO 12/F1.jpeg" class="ativa" alt="Vestido Longo Decote Profundo Branco - Capa">
+                    <img src="CONJUNTO 12/F2.jpeg" alt="Vestido Longo Decote Profundo Vermelho Costas">
+                    <img src="CONJUNTO 12/F3.jpeg" alt="Vestido Longo Decote Profundo Vermelho Frente">
+                    <button type="button" class="seta esq" onclick="mudarFoto(this, -1)">❮</button>
+                    <button type="button" class="seta dir" onclick="mudarFoto(this, 1)">❯</button>
+                </div>
+                <h3>Vestido Longo Frente Única</h3>
+                <p>Vestido longo ajustado com decote profundo, recortes laterais e amarração nas costas. <strong>Tamanho Único.</strong><br>Cores: Branco e Vermelho.</p>
+            </div>
+            <div>
+                <div class="preco">R$ 129,90</div>
+                <button type="button" class="btn-whatsapp" onclick="comprar('Vestido Longo Frente Única (Tamanho Único)', '129,90')">Comprar no WhatsApp</button>
+            </div>
+        </div>
+
+                <!-- PRODUTO 13 -->
+        <div class="produto">
+            <div>
+                <div class="carrossel">
+                    <img src="CONJUNTO 13/F1.jpeg" class="ativa" alt="Vestido Curto Gola Alta Decote Branco - Capa">
+                    <img src="CONJUNTO 13/F2.jpeg" alt="Vestido Curto Gola Alta Decote Vermelho Costas">
+                    <img src="CONJUNTO 13/F3.jpeg" alt="Vestido Curto Gola Alta Decote Vermelho Frente">
+                    <button type="button" class="seta esq" onclick="mudarFoto(this, -1)">❮</button>
+                    <button type="button" class="seta dir" onclick="mudarFoto(this, 1)">❯</button>
+                </div>
+                <h3>Vestido Curto Gola Alta</h3>
+                <p>Vestido curto ajustado com gola alta, decote profundo drapeado, mangas amplas e abertura nas costas. <strong>Tamanho Único.</strong><br>Cores: Vermelho e Branco.</p>
+            </div>
+            <div>
+                <div class="preco">R$ 119,90</div>
+                <button type="button" class="btn-whatsapp" onclick="comprar('Vestido Curto Gola Alta (Tamanho Único)', '119,90')">Comprar no WhatsApp</button>
+            </div>
+        </div>
+
+                <!-- PRODUTO 14 -->
+        <div class="produto">
+            <div>
+                <div class="carrossel">
+                    <img src="CONJUNTO 14/F1.jpeg" class="ativa" alt="Vestido Curto Frente Única Branco - Capa">
+                    <img src="CONJUNTO 14/F2.jpeg" alt="Vestido Curto Frente Única Branco Costas">
+                    <button type="button" class="seta esq" onclick="mudarFoto(this, -1)">❮</button>
+                    <button type="button" class="seta dir" onclick="mudarFoto(this, 1)">❯</button>
+                </div>
+                <h3>Vestido Curto Frente Única</h3>
+                <p>Vestido curto modelador frente única com decote reto, recortes frontais e costas abertas. <strong>Tamanho Único.</strong><br>Cor: Branco.</p>
+            </div>
+            <div>
+                <div class="preco">R$ 89,90</div>
+                <button type="button" class="btn-whatsapp" onclick="comprar('Vestido Curto Frente Única (Tamanho Único)', '99,90')">Comprar no WhatsApp</button>
+            </div>
+        </div>
+
+        <!-- PRODUTO 15 -->
+        <div class="produto">
+            <div>
+                <div class="carrossel">
+                    <img src="CONJUNTO 15/F1.jpeg" class="ativa" alt="Corset Renda Azul Claro - Capa">
+                    <img src="CONJUNTO 15/F2.jpeg" alt="Corset Renda Vermelho Brilhos">
+                    <img src="CONJUNTO 15/F3.jpeg" alt="Corset Renda Branco Costas">
+                    <button type="button" class="seta esq" onclick="mudarFoto(this, -1)">❮</button>
+                    <button type="button" class="seta dir" onclick="mudarFoto(this, 1)">❯</button>
+                </div>
+                <h3>Corset de Renda Brilhos</h3>
+                <p>Corset estruturado em renda com pontos de brilho e amarração nas costas. <strong>Tamanhos: P, M e G.</strong><br>Cores: Vermelho, Branco, Rosa e Azul Claro.<br><em>(Saia não inclusa)</em></p>
+            </div>
+            <div>
+                <div class="preco">R$ 129,90</div>
+                <button type="button" class="btn-whatsapp" onclick="comprar('Corset de Renda Brilhos (P, M, G)', '89,90')">Comprar no WhatsApp</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function mudarFoto(botao, direcao) {
+            var carrossel = botao.parentElement;
+            var fotos = carrossel.getElementsByTagName('img');
+            var indiceAtual = 0;
+
+            for (var i = 0; i < fotos.length; i++) {
+                if (fotos[i].classList.contains('ativa')) {
+                    indiceAtual = i;
+                    fotos[i].classList.remove('ativa');
+                }
+            }
+
+            var proximoIndice = (indiceAtual + direcao + fotos.length) % fotos.length;
+            fotos[proximoIndice].classList.add('ativa');
+        }
+
+        function comprar(produto, valor) {
+            var telefone = "5521974727733"; 
+            var mensagem = "Olá, Milly Modas! Tenho interesse na peça *" + produto + "* no valor de *R$ " + valor + "*.";
+            var url = "https://wa.me" + telefone + "?text=" + encodeURIComponent(mensagem);
+            window.open(url, '_blank');
+        }
+    </script>
+
+</body>
+</html>
+

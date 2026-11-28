@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milly Modas - Loja Online</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; margin: 0; background: #fff9fb; color: #333; }
+        
+        /* Topo em Rosa Claro (Rosé) */
+        header { 
+            background: linear-gradient(135deg, #ffd1dc, #f8bbd0); 
+            padding: 40px 20px; 
+            text-align: center; 
+            border-bottom: 4px solid #d4af37;
+            box-shadow: 0 4px 12px rgba(248, 187, 208, 0.4);
+        }
+
+        /* Nome da loja em Ouro 3D com relevo e sombra destacada */
+        header h1 { 
+            font-family: 'Playfair Display', serif; 
+            font-weight: 800;
+            font-size: 58px; 
+            margin: 0; 
+            letter-spacing: 2px;
+            color: #ffd700;
+            text-shadow: 
+                0px 1px 0px #cfa328,
+                0px 2px 0px #b88c1e,
+                0px 3px 0px #9e7514,
+                0px 4px 0px #85600b,
+                0px 5px 0px #6b4b04,
+                0px 8px 14px rgba(80, 40, 20, 0.45);
+        }
+
+        /* Subtítulo com a mesma fonte, discreto e com sombra bem suave */
+        header p { 
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: #880e4f; 
+            margin-top: 12px; 
+            font-size: 18px; 
+            letter-spacing: 0.8px;
+            text-shadow: 0px 1px 2px rgba(255, 255, 255, 0.8), 0px 2px 4px rgba(136, 14, 79, 0.15);
+        }
+
+        .vitrine { display: flex; flex-wrap: wrap; justify-content: center; gap: 25px; padding: 30px 20px; }
+        
+        .produto { 
+            background: #fff; 
+            border-radius: 12px; 
+            padding: 15px; 
+            width: 260px; 
+            box-shadow: 0 4px 12px rgba(216, 27, 96, 0.08); 
+            text-align: center; 
+            border: 1px solid #f8bbd0;
+        }
+        
+        .produto img { width: 100%; height: 220px; object-fit: cover; border-radius: 8px; }
+        .produto h3 { color: #880e4f; margin: 12px 0 5px; }
+        .produto p { font-size: 14px; color: #666; }
+        .preco { font-size: 22px; font-weight: 600; color: #c59b27; margin: 12px 0; }
+        
+        button { 
+            background: #25d366; 
+            color: white; 
+            border: none; 
+            padding: 12px; 
+            width: 100%; 
+            border-radius: 8px; 
+            font-size: 15px; 
+            cursor: pointer; 
+            font-weight: 600; 
+            transition: 0.3s;
+        }
+        button:hover { background: #1ebe5d; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Milly Modas</h1>
+        <p>Estilo e elegância — Peça direto pelo WhatsApp</p>
+    </header>
+
+    <div class="vitrine">
+        <div class="produto">
+            <img src="https://placeholder.com" alt="Look 1">
+            <h3>Vestido Midi Floral</h3>
+            <p>Tecido leve, ideal para o dia a dia. Tamanhos P, M e G.</p>
+            <div class="preco">R$ 89,90</div>
+            <button onclick="comprar('Vestido Midi Floral', '89,90')">Comprar no WhatsApp</button>
+        </div>
+
+        <div class="produto">
+            <img src="https://placeholder.com" alt="Look 2">
+            <h3>Conjunto Alfaiataria</h3>
+            <p>Blazer e calça com corte moderno. Várias cores.</p>
+            <div class="preco">R$ 149,90</div>
+            <button onclick="comprar('Conjunto Alfaiataria', '149,90')">Comprar no WhatsApp</button>
+        </div>
+    </div>
+
+    <script>
+        function comprar(produto, valor) {
+            // TROQUE O NÚMERO ABAIXO PELO SEU WHATSAPP (55 + DDD + NÚMERO)
+            let telefone = "5521974727733"; 
+            let mensagem = `Olá, Milly Modas! Tenho interesse na peça *${produto}* no valor de *R$ ${valor}*.`;
+            let url = `https://wa.me{telefone}?text=${encodeURIComponent(mensagem)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+
+</body>
+</html>

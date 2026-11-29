@@ -559,7 +559,7 @@
             }
 
     </script>
-        <!-- Ícones Flutuantes Instagram e WhatsApp -->
+            <!-- Ícones Flutuantes Instagram e WhatsApp -->
     <div class="botoes-flutuantes">
         <!-- Instagram @milymodas___ -->
         <a class="btn-flutuante insta-bg" href="#" onclick="abrirInsta(event)" title="Siga no Instagram @milymodas___">
@@ -579,9 +579,9 @@
     <script>
         function abrirInsta(e) {
             e.preventDefault();
+            var dominio = "instagram" + ".com/";
             var usuario = "milymodas___";
-            var linkInsta = "https://" + "www." + "://instagram.com" + usuario + "/";
-            window.location.href = linkInsta;
+            window.open("https://" + dominio + usuario, "_blank");
         }
 
         function falarComLoja(e) {

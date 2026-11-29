@@ -140,40 +140,46 @@
             .btn-whatsapp:hover { background: #1ebe5d; }
 
         /* Adaptação automática para Celular (2 produtos por linha) */
-        @media (max-width: 600px) {
+        /* Adaptação garantida para Celular (2 produtos lado a lado) */
+        @media (max-width: 650px) {
             header {
                 margin: 10px;
-                padding: 35px 15px;
+                padding: 35px 12px;
             }
             header h1 {
-                font-size: 42px;
+                font-size: 40px;
             }
             header p {
-                font-size: 13px;
+                font-size: 12px;
                 padding: 5px 12px;
             }
             .vitrine {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: space-between;
                 gap: 10px;
-                padding: 15px 10px;
+                padding: 12px 10px;
             }
             .produto {
-                width: calc(50% - 29px);
+                box-sizing: border-box;
+                width: calc(50% - 5px) !important;
                 padding: 8px;
+                margin: 0;
             }
             .carrossel {
                 height: 165px;
             }
             .produto h3 {
-                font-size: 13.5px;
+                font-size: 13px;
             }
             .produto p {
                 font-size: 11px;
             }
             .preco {
-                font-size: 16px;
+                font-size: 15px;
             }
             .btn-whatsapp {
-                font-size: 11.5px;
+                font-size: 11px;
                 padding: 7px 4px;
             }
         }

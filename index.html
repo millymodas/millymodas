@@ -303,14 +303,22 @@
         .btn-filtro.ativo, .btn-filtro:hover {
             background: #880e4f;
             color: #ffd700;
-        }
-    </style>
+        }    </style>
 </head>
+<body>
 
     <header>
         <h1>Milly Modas</h1>
         <p>Estilo e elegância — Peça direto pelo WhatsApp</p>
     </header>
+
+    <!-- Filtros de Categoria -->
+    <div class="filtros">
+        <button type="button" class="btn-filtro ativo" onclick="filtrar('todos', this)">Todos</button>
+        <button type="button" class="btn-filtro" onclick="filtrar('corset', this)">Corsets</button>
+        <button type="button" class="btn-filtro" onclick="filtrar('conjunto', this)">Conjuntos</button>
+        <button type="button" class="btn-filtro" onclick="filtrar('vestido', this)">Vestidos</button>
+    </div>
 
     <div class="vitrine">
         

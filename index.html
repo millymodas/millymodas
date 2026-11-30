@@ -825,7 +825,7 @@
         }
     </script>
 
-    <!-- Camada de Brilhos Caindo -->
+        <!-- Camada de Brilhos Caindo -->
     <div class="camada-brilhos" id="camadaBrilhos"></div>
 
     <script>
@@ -847,19 +847,7 @@
                 container.appendChild(brilho);
             }
         })();
-    </script>
 
-        <script>
-        function fecharBanner() {
-            document.getElementById('modalBoasVindas').style.display = 'none';
-        }
-
-        function fecharBannerFora(event) {
-            if (event.target.id === 'modalBoasVindas') {
-                fecharBanner();
-            }
-        }
-        <script>
         function filtrar(categoria, botaoClicado) {
             var botoes = document.querySelectorAll('.btn-filtro');
             for (var i = 0; i < botoes.length; i++) {

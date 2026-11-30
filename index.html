@@ -29,47 +29,22 @@
             background-position: center center;
             background-repeat: no-repeat;
         }
-        header { 
+                header { 
             max-width: 900px;
             margin: 15px auto 0 auto;
             border-radius: 16px;
-            background-color: #ffd1dc;
-            background-image: url('TEMA E FUNDO/banner-novo.png.PNG');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            padding: 60px 20px; 
-            text-align: center; 
+            background-color: #fad3e2;
             border: 3px solid #d4af37;
             box-shadow: 0 6px 20px rgba(136, 14, 79, 0.25);
+            overflow: hidden;
         }
 
-            header h1 { 
-            font-family: 'Playfair Display', serif; 
-            font-weight: 800;
-            font-size: 76px; 
-            margin: 0; 
-            letter-spacing: 2px;
-            color: #ffd700;
-            text-shadow: 0px 2px 0px #b88c1e, 0px 4px 0px #85600b, 0px 6px 15px rgba(0, 0, 0, 0.85);
+        header img {
+            width: 100%;
+            height: auto;
+            display: block;
         }
-
-
-           header p { 
-            font-family: 'Playfair Display', serif;
-            font-weight: 600;
-            color: #ffffff; 
-            background-color: rgba(233, 30, 99, 0.92);
-            display: inline-block;
-            padding: 5px 16px;
-            border-radius: 20px;
-            margin-top: 12px; 
-            font-size: 16px; 
-            border: 1px solid #ffd700;
-        }
-
-
-                .vitrine { 
+          .vitrine { 
             display: flex; 
             flex-wrap: wrap; 
             justify-content: center; 
@@ -445,10 +420,8 @@
     </div>
 
     <header>
-        <h1>Milly Modas</h1>
-        <p>Estilo e elegância — Peça direto pelo WhatsApp</p>
+        <img src="TEMA%20E%20FUNDO/banner-novo.png.PNG" alt="Bem-Vinda - Milly Modas">
     </header>
-
     <div class="filtros">
         <button type="button" class="btn-filtro ativo" onclick="filtrar('todos', this)">Todos</button>
         <button type="button" class="btn-filtro" onclick="filtrar('corset', this)">Corsets</button>

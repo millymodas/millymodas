@@ -859,6 +859,26 @@
                 fecharBanner();
             }
         }
+        <script>
+        function filtrar(categoria, botaoClicado) {
+            var botoes = document.querySelectorAll('.btn-filtro');
+            for (var i = 0; i < botoes.length; i++) {
+                botoes[i].classList.remove('ativo');
+            }
+            botaoClicado.classList.add('ativo');
+
+            var produtos = document.querySelectorAll('.produto');
+            for (var j = 0; j < produtos.length; j++) {
+                var titulo = produtos[j].querySelector('h3').innerText.toLowerCase();
+                if (categoria === 'todos') {
+                    produtos[j].style.display = 'flex';
+                } else if (titulo.indexOf(categoria) !== -1) {
+                    produtos[j].style.display = 'flex';
+                } else {
+                    produtos[j].style.display = 'none';
+                }
+            }
+        }
     </script>
 
 </body>

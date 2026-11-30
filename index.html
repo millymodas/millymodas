@@ -272,13 +272,40 @@
                 opacity: 0.9;
             }
             100% {
-                transform: translateY(105vh) scale(1.2);
+                                transform: translateY(105vh) scale(1.2);
                 opacity: 0;
             }
         }
+
+        /* Barra de Filtros por Categoria */
+        .filtros {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 18px auto 6px auto;
+            padding: 0 10px;
+            max-width: 900px;
+        }
+        .btn-filtro {
+            background: rgba(255, 255, 255, 0.92);
+            color: #880e4f;
+            border: 2px solid #d4af37;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(136, 14, 79, 0.15);
+            transition: all 0.2s;
+        }
+        .btn-filtro.ativo, .btn-filtro:hover {
+            background: #880e4f;
+            color: #ffd700;
+        }
     </style>
 </head>
-<body>
 
     <header>
         <h1>Milly Modas</h1>

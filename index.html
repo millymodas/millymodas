@@ -7,18 +7,27 @@
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         html { min-height: 100%; }
-
-                 body { 
+        
+        body { 
             font-family: 'Poppins', sans-serif; 
             margin: 0; 
             min-height: 100vh;
             color: #333;
             background-color: #ffe4ec;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
             background-image: url('TEMA E FUNDO/fundo.png.avif');
             background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
-            background-attachment: fixed;
         }
         header { 
             max-width: 900px;
@@ -303,16 +312,24 @@
         .btn-filtro.ativo, .btn-filtro:hover {
             background: #880e4f;
             color: #ffd700;
-        }    </style>
+        }       
+    </style>
 </head>
 <body>
+
+    <div id="modalBoasVindas" class="modal-boas-vindas" onclick="fecharBannerFora(event)">
+        <div class="modal-conteudo">
+            <button type="button" class="btn-fechar-x" onclick="fecharBanner()" title="Fechar">✕</button>
+            <img src="TEMA%20E%20FUNDO/banner-boas-vindas.png" alt="Seja muito Bem-Vinda à Milly Modas">
+            <button type="button" class="btn-entrar-loja" onclick="fecharBanner()">✨ ACESSAR A VITRINE ✨</button>
+        </div>
+    </div>
 
     <header>
         <h1>Milly Modas</h1>
         <p>Estilo e elegância — Peça direto pelo WhatsApp</p>
     </header>
 
-    <!-- Filtros de Categoria -->
     <div class="filtros">
         <button type="button" class="btn-filtro ativo" onclick="filtrar('todos', this)">Todos</button>
         <button type="button" class="btn-filtro" onclick="filtrar('corset', this)">Corsets</button>
@@ -713,24 +730,14 @@
         })();
     </script>
 
-    <script>
-        function filtrar(categoria, botaoClicado) {
-            var botoes = document.querySelectorAll('.btn-filtro');
-            for (var i = 0; i < botoes.length; i++) {
-                botoes[i].classList.remove('ativo');
-            }
-            botaoClicado.classList.add('ativo');
+        <script>
+        function fecharBanner() {
+            document.getElementById('modalBoasVindas').style.display = 'none';
+        }
 
-            var produtos = document.querySelectorAll('.produto');
-            for (var j = 0; j < produtos.length; j++) {
-                var titulo = produtos[j].querySelector('h3').innerText.toLowerCase();
-                if (categoria === 'todos') {
-                    produtos[j].style.display = 'flex';
-                } else if (titulo.indexOf(categoria) !== -1) {
-                    produtos[j].style.display = 'flex';
-                } else {
-                    produtos[j].style.display = 'none';
-                }
+        function fecharBannerFora(event) {
+            if (event.target.id === 'modalBoasVindas') {
+                fecharBanner();
             }
         }
     </script>

@@ -217,11 +217,39 @@
             box-shadow: 0 0 8px #ffd700, 0 0 14px #ffb700;
             animation: cairBrilho linear infinite;
         }
-        @keyframes cairBrilho {
+                @keyframes cairBrilho {
             0% { transform: translateY(-10vh) scale(0.6); opacity: 0; }
             15% { opacity: 1; }
             85% { opacity: 0.9; }
             100% { transform: translateY(105vh) scale(1.2); opacity: 0; }
+        }
+
+        /* Barra de Filtros por Categoria */
+        .filtros {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+            margin: 18px auto 6px auto;
+            padding: 0 10px;
+            max-width: 900px;
+        }
+        .btn-filtro {
+            background: rgba(255, 255, 255, 0.92);
+            color: #880e4f;
+            border: 2px solid #d4af37;
+            padding: 7px 16px;
+            border-radius: 20px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 3px 8px rgba(136, 14, 79, 0.15);
+            transition: all 0.2s;
+        }
+        .btn-filtro.ativo, .btn-filtro:hover {
+            background: #880e4f;
+            color: #ffd700;
         }
     </style>
 </head>
@@ -232,10 +260,18 @@
         <p>Estilo e elegância — Página 2</p>
     </header>
 
-    <!-- Navegação Topo -->
+        <!-- Navegação Topo -->
     <div class="menu-paginas">
         <a href="index.html" class="btn-pagina">Página 1</a>
         <a href="pagina2.html" class="btn-pagina ativa">Página 2</a>
+    </div>
+
+    <!-- Filtros de Categoria -->
+    <div class="filtros">
+        <button type="button" class="btn-filtro ativo" onclick="filtrar('todos', this)">Todos</button>
+        <button type="button" class="btn-filtro" onclick="filtrar('corset', this)">Corsets</button>
+        <button type="button" class="btn-filtro" onclick="filtrar('conjunto', this)">Conjuntos</button>
+        <button type="button" class="btn-filtro" onclick="filtrar('vestido', this)">Vestidos</button>
     </div>
 
     <div class="vitrine">
@@ -641,6 +677,29 @@
                 container.appendChild(brilho);
             }
         })();
+        </script>
+
+    <script>
+        function filtrar(categoria, botaoClicado) {
+            var botoes = document.querySelectorAll('.btn-filtro');
+            for (var i = 0; i < botoes.length; i++) {
+                botoes[i].classList.remove('ativo');
+            }
+            botaoClicado.classList.add('ativo');
+
+            var produtos = document.querySelectorAll('.produto');
+            for (var j = 0; j < produtos.length; j++) {
+                var titulo = produtos[j].querySelector('h3').innerText.toLowerCase();
+                if (categoria === 'todos') {
+                    produtos[j].style.display = 'flex';
+                } else if (titulo.indexOf(categoria) !== -1) {
+                    produtos[j].style.display = 'flex';
+                } else {
+                    produtos[j].style.display = 'none';
+                }
+            }
+        }
     </script>
+
 </body>
 </html>
